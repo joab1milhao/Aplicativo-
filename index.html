@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meus Links</title>
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<h1>App de Links</h1>
+<button onclick="addLink()">Adicionar Link</button>
+<ul id="lista"></ul>
+<script>
+let links = JSON.parse(localStorage.getItem('links')||'[]');
+function render(){
+  const ul=document.getElementById('lista');
+  ul.innerHTML='';
+  links.forEach((l,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML='<a href="'+l+'" target="_blank">'+l+'</a> '+
+      '<button onclick="del('+i+')">X</button>';
+    ul.appendChild(li);
+  });
+  localStorage.setItem('links', JSON.stringify(links));
+}
+function addLink(){
+  const url=prompt('Informe o link:');
+  if(url){ links.push(url); render(); }
+}
+function del(i){ links.splice(i,1); render(); }
+render();
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
